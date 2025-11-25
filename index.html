@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ua">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card + jQuery UI Selectmenu</title>
+
+    <!-- Твои стили -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- jQuery + jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+
+    <style>
+        /* Ограничение стилей jQuery UI, чтобы не портили твою страницу */
+        .ui-block label {
+            display: block;
+            margin: 10px 0 5px 0;
+        }
+        .ui-block {
+            width: 40%;
+            margin-top: 20px;
+        }
+        .ui-widget {
+            font-size: 16px; /* чтобы UI не менял общий масштаб */
+        }
+    </style>
+
+    <script src="js/scrypt.js" defer></script>
+
+    <script>
+        $(function () {
+            // Инициализация jQuery UI selectmenu
+            $("#selectLevel").selectmenu();
+        });
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+       <div class="ui-block level">
+        <label for="selectLevel">Оберіть рівень складноcті</label>
+        <select name="selectLevel" id="selectLevel">
+            <option value = "easy">легкий</option>
+            <option value = "medium">середній </option>
+            <option value = "hard">складний</option>
+        </select>
+    </div>
+
+    <!-- Твоя карточка -->
+    <div class="card"></div>
+    <div id="progres"></div>
+
+    <div class="answerInput">
+        <input type="text" placeholder="Введіть відповідь">
+        <button id="submit">Старт</button>
+    </div>
+
+    <div class="stat">
+        <div id="true">
+            <p>Правильні</p>
+            <p id="tueNumber">0</p>
+        </div>
+        <div id="false">
+            <p>Не правельні</p>
+            <p id="falseNumber">0</p>
+        </div>
+    </div>
+
+    <!-- Блок с jQuery UI (изолированный, не ломает внешний дизайн) -->
+ 
+</div>
+
+</body>
+</html
